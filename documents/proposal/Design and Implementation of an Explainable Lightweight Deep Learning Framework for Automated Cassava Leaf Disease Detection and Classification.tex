@@ -1,0 +1,106 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[
+    backend=biber,
+    style=apa,
+    sortcites=true,
+    sorting=nyt,
+    doi=true,
+    url=true
+]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+\begin{document}
+
+\begin{center}
+  {\bfseries\large DESIGN AND IMPLEMENTATION OF AN EXPLAINABLE LIGHTWEIGHT DEEP LEARNING FRAMEWORK FOR AUTOMATED CASSAVA LEAF DISEASE DETECTION AND CLASSIFICATION \par}
+  \vspace{1em}
+  {\bfseries UMAR ADELOWO \par}
+  {\bfseries 230591010 \par}
+  {\bfseries DR. KEHINDE SOTONWA \par}
+  \vspace{0.5em}
+  {December 2026 \par}
+\end{center}
+
+\vspace{1em}
+
+\section*{Introduction}
+Cassava (\textit{Manihot esculenta}) is a widely cultivated staple root crop across sub-saharan Africa and plays a critical role in both food security and  rural livelihoods in Nigeria. Despite its resilience to drought and poor soil conditions, cassava production is severely constrained by plant diseases, most notably Cassava Mosaic Disease (CMD), Cassava Brown Streak Disease (CBSD), Cassava Bacterial Blight (CBB), and Cassava Green Mite (CGM). Early and accurate identification of these diseases is essential to prevent widespread crop loss and safeguard smallholder farmers' yields.
+
+Historically, cassava disease diagnosis has relied on manual visual inspection by farmers and agricultural extension workers. While effective when performed by trained specialists, manual inspection is time-consuming, subjective, prone to error in the early stages of infection, and difficult to scale across remote farming communities with limited access to plant pathologists.
+
+To address these limitations, deep learning, particularly Convolutional Neural Networks (CNNs), has emerged as a promising approach for automated image-based plant disease detection. However, many high-performing deep learning architectures require substantial computational power and memory, making them impractical for deployment on low-cost smartphones or edge devices commonly available in rural agricultural settings. Furthermore, most deep learning models operate as ``black boxes,'' providing predictions without explaining which visual features on the leaf drove the classification decision. In real-world agricultural diagnostics, interpretability is vital so that farmers and agronomists can verify and trust automated recommendations before taking costly intervention measures.
+
+\section*{Statement of Problem}
+Despite notable progress in automated cassava leaf disease classification, several critical challenges limit the practical deployment of existing solutions:
+\begin{enumerate}
+  \item \textbf{Computational Heaviness:} High-accuracy deep learning architectures and ensemble models typically contain millions of parameters and require heavy hardware resources, restricting their usability on mobile and edge devices in low-resource farming environments.
+  \item \textbf{Lack of Explainability:} Many existing CNN-based diagnostic systems produce predictions without visual or feature-level justification, reducing user trust and making it difficult to detect spurious correlations or misclassifications caused by complex field backgrounds.
+  \item \textbf{Generalization and Class Imbalance:} Real-world cassava leaf datasets often suffer from severe class imbalance, varying illumination, and background clutter, which degrade model performance outside controlled conditions.
+\end{enumerate}
+
+There is therefore a need for an integrated framework that combines a lightweight, resource-efficient deep learning architecture with built-in explainable artificial intelligence (XAI) techniques to deliver accurate, fast, and interpretable cassava leaf disease classification.
+
+\section*{Aim and Objectives}
+The primary aim of this project is to design and implement an explainable lightweight deep learning framework for automated cassava leaf disease detection and classification.
+
+The specific objectives are to:
+\begin{enumerate}
+  \item[\textbf{i.}] Curate and preprocess a publicly available cassava leaf disease dataset, applying appropriate data augmentation and class-imbalance mitigation techniques.
+  \item[\textbf{ii.}] Design, train, and evaluate a lightweight deep learning architecture (e.g., MobileNetV3, EfficientNet-B0, or a modified attention-based lightweight CNN) suitable for resource-constrained deployment.
+  \item[\textbf{iii.}] Integrate post-hoc explainable AI techniques (such as Grad-CAM or Eigen-CAM) into the classification pipeline to generate visual heatmaps highlighting diseased leaf regions.
+  \item[\textbf{iv.}] Evaluate the framework using both classification metrics (accuracy, precision, recall, macro F1-score) and computational efficiency metrics (parameter count, model size, FLOPs, and inference latency).
+  \item[\textbf{v.}] Develop a prototype user interface (web or mobile-friendly application) demonstrating automated disease prediction alongside visual explanations.
+\end{enumerate}
+
+\section*{Review of Related Works}
+Recent literature highlights a clear shift in automated plant disease diagnosis from heavy, black-box deep learning models toward lightweight and explainable frameworks suitable for real-world agricultural deployment.
+
+In a comprehensive survey, \textcite{mohammed2025comprehensive} reviewed deep learning models applied to cassava disease detection and classification, synthesizing common datasets, architectural trends, and evaluation protocols while identifying persistent gaps in real-world generalization and field deployment. Extending this perspective to interpretability and hardware constraints, \textcite{srinivasu2026explainable} conducted a systematic review of explainable and multimodal deep learning for crop disease detection, emphasizing that edge AI deployment requires balancing predictive accuracy with low latency and transparent decision support.
+
+On the efficiency pillar, \textcite{dosset2025cassava} proposed CDDNet, a lightweight modified soft attention network built on MobileNetV3Small with Grad-CAM integration to support edge-friendly cassava disease detection.
+
+On the accuracy and interpretability pillar, \textcite{srivathsan2025explainable} introduced an explainable hybrid feature aggregation network combining residual inception positional encoding attention with EfficientNet to address feature representation and class imbalance in cassava leaf classification. More recently, \textcite{yunial2026explainable} proposed an explainable ensemble transfer learning approach coupled with adaptive augmentation to improve robustness and prediction transparency.
+
+From the reviewed works, existing studies often prioritize either high predictive accuracy through heavy hybrid/ensemble models or computational efficiency with limited interpretability. This project addresses that gap by integrating a lightweight backbone, imbalance-aware preprocessing, and visual XAI explanations within a single deployable diagnostic framework.
+
+\section*{Proposed Methodology}
+This project will adopt an experimental and quantitative methodology structured around an iterative software development lifecycle. Implementation and evaluation will proceed across six phases:
+\begin{enumerate}
+  \item \textbf{Requirements Analysis and System Design:} Define functional and non-functional requirements, specify the end-to-end pipeline architecture, and establish target efficiency constraints for resource-constrained execution.
+  \item \textbf{Data Collection and Preprocessing:} Acquire a benchmark cassava leaf disease dataset (such as the Kaggle Cassava Leaf Disease Dataset covering CMD, CBSD, CBB, CGM, and healthy leaves). Images will be cleaned, resized, normalized, and split into stratified training, validation, and test sets, with data augmentation and class weighting applied to address class imbalance.
+  \item \textbf{Lightweight Model Development:} Design and fine-tune candidate lightweight deep learning models (e.g., MobileNetV3, EfficientNet-B0, or an attention-enhanced compact CNN) using transfer learning and comparative experimentation to identify the optimal accuracy-to-efficiency trade-off.
+  \item \textbf{Explainability Module Integration:} Incorporate visual XAI techniques (such as Grad-CAM or Eigen-CAM) into the inference pipeline to generate saliency heatmaps overlaid on input leaf images, enabling inspection of the regions driving each prediction.
+  \item \textbf{Evaluation and Comparative Analysis:} Assess the selected model using classification metrics (accuracy, precision, recall, macro F1-score, and confusion matrix) alongside efficiency metrics (parameter count, model size in MB, FLOPs, and average inference latency). Explainability outputs will be qualitatively inspected for alignment with visible disease symptoms.
+  \item \textbf{Prototype Development:} Build a lightweight prototype interface allowing users to upload a cassava leaf image, view the predicted disease class and confidence score, and inspect the corresponding explainability heatmap.
+\end{enumerate}
+
+\section*{Expected Results}
+This project is expected to deliver a functional, explainable, and lightweight deep learning framework capable of accurately detecting and classifying major cassava leaf diseases from leaf images. Specifically, the system will produce:
+\begin{itemize}
+  \item A trained and evaluated lightweight classification model optimized for low memory footprint and fast inference.
+  \item Visual explanation heatmaps overlaid on test images to justify model predictions and improve diagnostic transparency.
+  \item A quantitative benchmark comparing predictive accuracy and computational efficiency across candidate lightweight architectures.
+  \item A working prototype application demonstrating end-to-end automated cassava leaf disease detection and explanation.
+\end{itemize}
+
+\newpage
+\printbibliography[title={References}]
+
+\end{document}
